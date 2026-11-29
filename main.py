@@ -59,7 +59,7 @@ match_response = requests.get(match_url, headers=headers, params=match_params)
 #print(match_response.status_code)
 
 match_ids = match_response.json()
-print(match_ids)
+#print(match_ids)
 
 """
 Goal for today completed, researched how to pass parameters in urls, which was much easier than I thought and I was able to successfully retrieve 20 games from my account and see their match IDS
@@ -79,7 +79,7 @@ Return Match Details(KDA, Champ, Team)
 match_id = int(input(f"Pick a match (1-{len(match_ids)}): "))
 selected_game = match_ids[match_id - 1]
 
-print(f"You are looking at {selected_game}! ")
+#print(f"You are looking at {selected_game}! ")
 
 #create new url
 match_details_url = f"https://americas.api.riotgames.com/lol/match/v5/matches/{selected_game}"
