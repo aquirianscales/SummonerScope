@@ -1,6 +1,7 @@
 import requests
 import os
 from dotenv import load_dotenv
+from riot_api import get_account
 
 load_dotenv()
 
@@ -12,24 +13,13 @@ api_key=os.getenv("RIOT_API_KEY")
 game_name = input("What is your Game tag? ")
 tag_line = input("What is your tagline? ")
 
-#assign api url using my varibles request the info
-api_url = f"https://americas.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{game_name}/{tag_line}"
-
 headers = {
     "X-RIOT-Token": api_key
 }
 
-response = requests.get(api_url, headers=headers)
-
-#print(response.status_code)
-
-account_data = response.json()
-
-#print(account_data)
-
+#created a function to retrieve account info
+account_data = get_account(game_name, tag_line, headers)
 puuid = account_data["puuid"]
-
-#print(puuid)
 
 """
 11/20 I started working on SummonerScope, so far i've learned about .env files and how to load them
@@ -129,3 +119,4 @@ for participant in participants:
         else:
             print("Defeat.")
 
+#TODO: CREATE FUNCTIONS AND MOVE TO A NEW FILE
