@@ -58,3 +58,5 @@ The next step is to locate the PUUID of the entered account, verify it, and extr
 ### TODO
 
 - [ ] Create functions and move them into a separate file.
+
+- Created display stats function to print them into terminal.
