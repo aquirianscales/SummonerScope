@@ -1,7 +1,10 @@
-import requests
 import os
 from dotenv import load_dotenv
 from riot_api import get_account
+from riot_api import get_match_ids
+from riot_api import get_match_details
+from match_analysis import get_player_stats
+from display import display_stats
 
 load_dotenv()
 
@@ -21,102 +24,18 @@ headers = {
 account_data = get_account(game_name, tag_line, headers)
 puuid = account_data["puuid"]
 
-"""
-11/20 I started working on SummonerScope, so far i've learned about .env files and how to load them
-this main.py I am loading the .env file and using input to define the variables and use them in the api_url
-i use print statements to verify getting the information and that was successful
-"""
-
-"""
-11/27 - Objectives
-Retrive Match History using player's PUUID to retrieve
-20~ most recent ranked match IDs.
-
-PUUID
-Send Match v-5 request (API)
-List of match IDs
-"""
-match_url = f"https://americas.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
-
-match_params = {
-    "type": "ranked",
-    "start": 0,
-    "count": 20
-}
-
-match_response = requests.get(match_url, headers=headers, params=match_params)
-
-#print(match_response.status_code)
-
-match_ids = match_response.json()
-#print(match_ids)
-
-"""
-Goal for today completed, researched how to pass parameters in urls, which was much easier than I thought and I was able to successfully retrieve 20 games from my account and see their match IDS
-"""
-
-# TODO: RENAME match_data to match_ids for clarity -> COMPLETE
-
-"""
-11/29 - Today I want to research and implement how to retrieve individual match data and build the api request and then return the data
-
-Retrieve Games
-Pick Game
-Return Match Details(KDA, Champ, Team)
-"""
+#created a fuction to get match ids
+match_ids = get_match_ids(puuid, headers)
 
 #Select individual game from list
 match_id = int(input(f"Pick a match (1-{len(match_ids)}): "))
 selected_game = match_ids[match_id - 1]
 
-#print(f"You are looking at {selected_game}! ")
+#created a funtion to get match details
+match_details = get_match_details(selected_game, headers)
 
-#create new url
-match_details_url = f"https://americas.api.riotgames.com/lol/match/v5/matches/{selected_game}"
+#created a function to get certain match statistics
+player_stats = get_player_stats(match_details, puuid)
 
-match_details_response = requests.get(match_details_url, headers=headers)
-#print(match_details_response.status_code)
-
-match_details = match_details_response.json()
-#print(match_details)
-
-"""
-Next step of code is to locate the puuid of the entered account verify it and extract their stats
-
-Locate participants
-Find initial player via PUUID verification
-Extract Stats
-"""
-
-#print(match_details.keys())
-
-#print(match_details['metadata'].keys())
-#print(match_details['info'].keys())
-
-#iterative loop to find the player being requested
-participants = match_details["info"]["participants"]
-
-#print out champ played
-for participant in participants:
-    if puuid == participant["puuid"]:
-
-        print(participant["championName"])
-
-        #print out kills
-        print(f"Kills: {participant["kills"]}")
-
-        #print out deaths
-        print(f"Deaths: {participant["deaths"]}")
-
-        #print out assists
-        print(f"Assists: {participant["assists"]}")
-
-        #Did you win?
-        is_victory = participant["win"]
-
-        if is_victory:
-            print("Victory!")
-        else:
-            print("Defeat.")
-
-#TODO: CREATE FUNCTIONS AND MOVE TO A NEW FILE
+#createad a function to display statistics
+stats = display_stats(player_stats)
