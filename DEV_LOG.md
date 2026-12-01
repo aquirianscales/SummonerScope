@@ -60,3 +60,74 @@ The next step is to locate the PUUID of the entered account, verify it, and extr
 - [ ] Create functions and move them into a separate file.
 
 - Created display stats function to print them into terminal.
+
+### Goals 11/30
+
+- Retrieve stats from all 20 matches at once
+
+- Store each match's statistics in a collection
+
+- Calculate total wins and losses
+
+- Calculate overall winrate
+
+- Calculate kill participation and deaths
+
+### Retrieve 20 matches
+
+- Empty List
+
+- For each match id in match_ids:
+    retrieve match details
+    extract player statistics
+    append player statistics to the list
+
+print list
+
+- Created twenty_matches variable and called get_all_player_stats
+
+- printed list to verify different stats and printed len() to verify length
+
+### Next Function - Calculate Win Rate
+
+- Reveive recent_ranked_stats
+
+- Determine total games
+
+- Initialize victory counter
+
+- For each match:
+    If the match was won:
+        Increment victory counter
+
+Calculate win percentage
+Return win percentage
+
+### Next Function - Calculate KP or Kill participation and deaths #How to create a function including all three?
+
+- Receive ranked statistics
+
+    - Determine total number of games
+
+    - Total Kills = 0
+    - Total Deaths = 0
+    - Total Assits = 0
+
+    For each match in recent ranked statistics:
+        add the match's kills to total kills
+        add the match's deaths to total deaths
+        add the match's assists to total deaths
+
+    Calculate average kills
+    Calculate average deaths
+    Calculate average assists
+
+    Return averages
+
+### Next Function - Calculate KDA ratio
+
+- Recieve stats from kda_average
+
+- Add kills and assists divide by deaths
+
+- return kda
