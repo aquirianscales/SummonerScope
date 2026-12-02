@@ -131,3 +131,9 @@ Return win percentage
 - Add kills and assists divide by deaths
 
 - return kda
+
+## 12/02/2026
+
+- Did some defensive coding for accounts that have no ranked matches
+    though I do plan to enable this to be for all accounts at some point in the future (ranked or not)
+

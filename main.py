@@ -1,4 +1,5 @@
 import os
+import sys
 from dotenv import load_dotenv
 from riot_api import get_account, get_match_ids, get_match_details
 from match_analysis import get_player_stats, calculate_win_rate, calculate_average_stats, calculate_kda_ratio
@@ -24,6 +25,11 @@ puuid = account_data["puuid"]
 
 #created a fuction to get match ids
 match_ids = get_match_ids(puuid, headers)
+
+#defensive coding for if no ranked matches
+if len(match_ids) == 0:
+    print(f"Oops... There are no Ranked Matched Found! Try again.")
+    sys.exit()
 
 #Select individual game from list
 match_id = int(input(f"Pick a match (1-{len(match_ids)}): "))
