@@ -3,7 +3,7 @@ import sys
 from dotenv import load_dotenv
 from riot_api import get_account, get_match_ids, get_match_details
 from match_analysis import get_player_stats, calculate_win_rate, calculate_average_stats, calculate_kda_ratio
-from display import display_stats
+from display import display_stats, display_overall_stats
 
 load_dotenv()
 
@@ -42,7 +42,7 @@ match_details = get_match_details(selected_game, headers)
 player_stats = get_player_stats(match_details, puuid)
 
 #created a function to display statistics
-stats = display_stats(player_stats)
+display_stats(player_stats)
 
 #I want to retrieve match ID's and add them to a list via append
 
@@ -66,7 +66,8 @@ win_rate = calculate_win_rate(recent_ranked_stats)
 #created a function to calculate kill participation (kills and assits) and deaths on average across x amount of games
 kda_average = calculate_average_stats(recent_ranked_stats)
 
-print(kda_average)
-
 #created a function to calculate kda ratio
 kda_ratio = calculate_kda_ratio(kda_average)
+
+#created a function to display overall stats
+display_overall_stats(match_ids, kda_average, kda_ratio, win_rate)

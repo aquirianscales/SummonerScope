@@ -25,11 +25,20 @@ def get_player_stats(match_details, puuid):
 
 #Function to calculate win percentage
 def calculate_win_rate(recent_ranked_stats):
+    """
+    Calculate the player's win percentage across ranked matches.
+
+    Arguments:
+        recent_ranked_stats: total kills deaths assists and wins/losses across matches
+
+    Returns:
+        win percentage
+    """
 
     wins = 0
     for match in recent_ranked_stats:
         if match["win"]:
-            wins += 1 #this should increment
+            wins += 1
 
     win_percentage = (wins / len(recent_ranked_stats)) * 100
     #print(f"You have a {win_percentage}% over your last {len(recent_ranked_stats)} games.")
@@ -37,6 +46,15 @@ def calculate_win_rate(recent_ranked_stats):
 
 #Function to calculate average K/D/A
 def calculate_average_stats(recent_ranked_stats):
+    """
+    Use incrementals to find average kills deaths and assists
+
+    Arguments:
+        recent_ranked_stats: total kills deaths assists and wins/losses across matches
+
+    Returns:
+        average kills, deaths and assists
+    """
 
     kills = 0
     deaths = 0
@@ -62,8 +80,16 @@ def calculate_average_stats(recent_ranked_stats):
 
 #Function to calculate kda ratio
 def calculate_kda_ratio(kda_average):
+    """
+    Use a formula to find kda ratio
 
-    #added a conditional for if a player has zero deaths
+    Arguments:
+        kda_average: returned value from average stats
+
+    Returns:
+        kda from calculations
+    """
+
     if kda_average["deaths"] == 0:
         kda = kda_average["kills"] + kda_average["assists"]
         return kda
