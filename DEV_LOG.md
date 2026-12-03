@@ -137,3 +137,30 @@ Return win percentage
 - Did some defensive coding for accounts that have no ranked matches
     though I do plan to enable this to be for all accounts at some point in the future (ranked or not)
 
+## 12/03/2026 — Session 5 Completion
+
+- Cleaned up existing functions by improving docstrings and
+  removing unnecessary comments and debugging statements.
+
+- Created display_overall_stats() to display overall ranked
+  performance across retrieved matches.
+
+- Tested the display function independently using temporary data.
+
+- Learned how to use implicit string concatenation to improve
+  code readability when working with long f-strings.
+
+- Successfully integrated the overall display function into main.py
+  and tested it with live Riot API data.
+
+- Developed a better understanding of separation of concerns
+  and how our existing functions will be reused when integrating
+  Streamlit.
+
+### Next Steps — Session 6
+
+- Group match statistics by champion using nested dictionaries.
+
+- Reuse existing calculation functions for champion-specific statistics.
+
+- Display games played, win rate, average K/D/A, and KDA per champion.
