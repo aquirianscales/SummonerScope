@@ -26,6 +26,7 @@ Assists: {player_stats['assists']}
 
 #Function to display overall stats
 def display_overall_stats(match_ids, kda_average, kda_ratio, win_rate):
+
     """
     Display overall match statistics
 
