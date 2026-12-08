@@ -154,7 +154,7 @@ Return win percentage
   and tested it with live Riot API data.
 
 - Developed a better understanding of separation of concerns
-  and how our existing functions will be reused when integrating
+  and how existing functions will be reused when integrating
   Streamlit.
 
 ### Next Steps — Session 6
@@ -164,15 +164,3 @@ Return win percentage
 - Reuse existing calculation functions for champion-specific statistics.
 
 - Display games played, win rate, average K/D/A, and KDA per champion.
-
-## 12/06/2026 - Session 6
-
-### - Todays Objectives
-
-- Get Streamlit working and display a function
-
-- Begin on "Next Steps - Session 6"
-
-- Learned how to use a data frame using test values in app.py.
-
-- Used streamlit syntax to :.2f the value of KDA and learned how to use display as such
