@@ -1,3 +1,5 @@
+from pprint import pprint
+
 #Function for player stat extraction
 def get_player_stats(match_details, puuid):
     """
@@ -97,3 +99,54 @@ def calculate_kda_ratio(kda_average):
     else:
         kda = (kda_average["kills"] + kda_average["assists"]) / kda_average["deaths"]
         return kda
+
+#Function for champion specific analysis
+def group_matches_by_champion(recent_ranked_stats):
+    """
+    Iterate through parameter to create a dictionary for each champion that is played
+
+    Arguments:
+        recent_ranked_stats: player match statistics
+
+    Returns: 
+        dictionary containing a list of matches for each champion
+    """
+    champion_matches = {}
+
+    for match in recent_ranked_stats:
+        champion = match["champion"]
+
+        if champion not in champion_matches:
+            champion_matches[champion] = []
+
+        champion_matches[champion].append(match)
+    
+    return champion_matches
+
+#Function for individual champ performance
+def analyze_champion_performance(recent_ranked_stats):
+    """
+    Give all stats we've created functions for
+
+    Arguments:
+        recent_ranked_stats: player match statistics
+
+    Returns:
+        dictionary with each champ and their associated stats (wr, games played, kda)
+    """
+    grouped_matches = group_matches_by_champion(recent_ranked_stats)
+
+    champion_performance = {}
+
+    for champion, matches in grouped_matches.items():
+        win_rate = calculate_win_rate(matches)
+        average_stats = calculate_average_stats(matches)
+        champ_kda = calculate_kda_ratio(average_stats)
+
+        champion_performance[champion] = {
+            "games_played": len(matches),
+            "win_rate": win_rate,
+            "average_stats": average_stats,
+            "kda": champ_kda
+         }
+    return champion_performance

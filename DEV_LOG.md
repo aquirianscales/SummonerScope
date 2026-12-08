@@ -164,3 +164,21 @@ Return win percentage
 - Reuse existing calculation functions for champion-specific statistics.
 
 - Display games played, win rate, average K/D/A, and KDA per champion.
+
+## 12/08/2026 - Next Session 6
+
+- I had the idea last night to make the input field a single search bar so that will be implemented today
+
+- Things I want to get done before work
+  Champ Specific Analysis
+  Single-field api search & input validation
+
+- I am very close to having a decent looking project
+
+### - Group by matches function
+
+- Created the function that appends new champs to a list if they don't yet exist
+
+- Learned about "pprint"
+
+- Created a function to make a dictionary of champs and then give assign each champ its dictionary of stats for analysis
