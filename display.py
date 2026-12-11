@@ -53,3 +53,18 @@ def display_overall_stats(match_ids, kda_average, kda_ratio, win_rate):
         f"KDA Ratio: {kda_ratio:.2f}"
     )
     print("===========================================")
+
+#Function to display each champions overall performance
+def display_champion_performance(champion_performance):
+
+    for champion, stats in champion_performance.items():
+
+        print(f"""
+        Champion: {champion}
+        Games Played: {stats["games_played"]}
+        Win Rate: {stats["win_rate"]:.2f}%
+        Average Kills: {stats["average_stats"]["kills"]:.2f}
+        Average Deaths: {stats["average_stats"]["deaths"]:.2f}
+        Average Assists: {stats["average_stats"]["assists"]:.2f}
+        KDA: {stats["kda"]:.2f}
+        """)

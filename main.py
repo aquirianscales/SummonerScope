@@ -3,8 +3,7 @@ import sys
 from dotenv import load_dotenv
 from riot_api import get_account, get_match_ids, get_match_details
 from match_analysis import get_player_stats, calculate_win_rate, calculate_average_stats, calculate_kda_ratio, analyze_champion_performance
-from display import display_stats, display_overall_stats
-from pprint import pprint
+from display import display_stats, display_overall_stats, display_champion_performance
 
 load_dotenv()
 
@@ -75,3 +74,6 @@ display_overall_stats(match_ids, kda_average, kda_ratio, win_rate)
 
 #created a function to analyze individual champion stats
 champion_stats = analyze_champion_performance(recent_ranked_stats)
+
+#created a function to display individual champ stats
+display_champion_performance(champion_stats)

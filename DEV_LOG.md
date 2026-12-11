@@ -182,3 +182,66 @@ Return win percentage
 - Learned about "pprint"
 
 - Created a function to make a dictionary of champs and then give assign each champ its dictionary of stats for analysis
+
+## Session 6 Continued — December 10, 2026
+
+#### Objectives
+- Create a champion-specific performance display function.
+- Integrate champion performance display into main.py.
+- Format champion statistics for readable terminal output.
+- Test champion-specific display using live Riot API data.
+- Finalize champion-specific analysis functionality.
+- Commit and push completed changes.
+
+### Session 7 — Streamlit Integration
+
+#### Objectives
+- Implement a single Riot ID input (GameName#TagLine).
+- Connect Streamlit to existing Riot API and analysis functions.
+- Replace placeholder statistics with live player data.
+- Display individual match statistics.
+- Display overall ranked performance.
+- Display champion-specific performance.
+- Test dashboard functionality using multiple Riot accounts.
+- Commit and push completed changes.
+
+### Session 8 — Presentation Readiness (Stretch Goal)
+
+#### Objectives
+- Improve input validation and error handling.
+- Refine Streamlit dashboard layout and readability.
+- Update README.md with current functionality.
+- Perform end-to-end application testing.
+- Prepare backup screenshots for project demonstration.
+
+### Session 6 Continued — December 10, 2026
+
+#### Accomplishments
+- Created display_champion_performance() in display.py.
+- Iterated through champion statistics using .items().
+- Accessed values within nested dictionaries.
+- Used multiline f-strings to format champion statistics.
+- Formatted win rates, average stats, and KDA ratios to two decimal places.
+- Integrated champion-specific display into main.py.
+- Successfully tested formatted output using live Riot API data.
+- Verified that champion-specific statistics were consistent with overall ranked performance.
+
+#### Concepts Practiced
+- Nested dictionary access
+- Dictionary iteration
+- Multiline f-strings
+- Decimal formatting
+- Function parameters and arguments
+- Separation of responsibilities between modules
+
+#### Session Outcome
+Completed champion-specific performance analytics and 
+terminal display functionality. SummonerScope can now 
+display individual match statistics, overall ranked 
+performance, and champion-specific performance.
+
+#### Next Steps
+- Begin Session 7: Streamlit integration.
+- Connect existing backend functionality to the dashboard.
+- Replace placeholder statistics with live Riot API data.
+- Implement a single Riot ID input.
