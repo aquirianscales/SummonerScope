@@ -1,4 +1,4 @@
-from pprint import pprint
+from riot_api import get_match_details
 
 #Function for player stat extraction
 def get_player_stats(match_details, puuid):
@@ -150,3 +150,16 @@ def analyze_champion_performance(recent_ranked_stats):
             "kda": champ_kda
          }
     return champion_performance
+
+#Function to get all player stats
+def get_all_player_stats(match_ids, headers, puuid):
+
+    match_list = []
+
+    for match_id in match_ids:
+
+        match_details = get_match_details(match_id, headers)
+        player_stats = get_player_stats(match_details, puuid)
+        match_list.append(player_stats)
+
+    return match_list

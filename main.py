@@ -2,7 +2,7 @@ import os
 import sys
 from dotenv import load_dotenv
 from riot_api import get_account, get_match_ids, get_match_details
-from match_analysis import get_player_stats, calculate_win_rate, calculate_average_stats, calculate_kda_ratio, analyze_champion_performance
+from match_analysis import get_player_stats, calculate_win_rate, calculate_average_stats, calculate_kda_ratio, analyze_champion_performance, get_all_player_stats
 from display import display_stats, display_overall_stats, display_champion_performance
 
 load_dotenv()
@@ -43,20 +43,6 @@ player_stats = get_player_stats(match_details, puuid)
 
 #created a function to display statistics
 display_stats(player_stats)
-
-#I want to retrieve match ID's and add them to a list via append
-
-def get_all_player_stats(match_ids, headers, puuid):
-
-    match_list = []
-
-    for match_id in match_ids:
-
-        match_details = get_match_details(match_id, headers)
-        player_stats = get_player_stats(match_details, puuid)
-        match_list.append(player_stats)
-
-    return match_list
 
 recent_ranked_stats = get_all_player_stats(match_ids, headers, puuid)
 

@@ -245,3 +245,53 @@ performance, and champion-specific performance.
 - Connect existing backend functionality to the dashboard.
 - Replace placeholder statistics with live Riot API data.
 - Implement a single Riot ID input.
+
+### Session 7 — December 10, 2026
+
+#### Accomplishments
+- Implemented single Riot ID input using st.text_input().
+- Parsed Riot IDs using string splitting and unpacking.
+- Connected the Streamlit interface to the Riot API.
+- Refactored get_all_player_stats() into match_analysis.py
+  for reuse across both application interfaces.
+- Replaced all placeholder statistics with live data.
+- Implemented overall ranked performance table.
+- Implemented champion-specific performance table.
+- Standardized decimal and percentage formatting.
+- Implemented individual match selection using st.selectbox().
+- Displayed individual K/D/A statistics using st.metric().
+- Organized metrics horizontally using st.columns().
+- Implemented victory and defeat indicators.
+- Implemented API caching with a five-minute TTL.
+- Successfully verified cache hits and cache misses.
+- Tested the dashboard using multiple Riot accounts.
+- Removed temporary debugging statements.
+
+#### Concepts Learned and Practiced
+- String splitting and unpacking
+- String count method
+- Function decorators
+- Caching and cache expiration
+- Cache hits and cache misses
+- Shared backend architecture
+- Refactoring and DRY principles
+- Flattening nested dictionaries into table rows
+- Streamlit widgets and layout management
+- Streamlit script rerun behavior
+
+#### Session Outcome
+Successfully transitioned SummonerScope from a terminal-based
+analytics application into a functional graphical application
+powered by live Riot API data.
+
+Both interfaces now reuse the same backend functions.
+Implemented caching to improve responsiveness and reduce
+unnecessary API requests.
+
+#### Next Steps
+- Session 8: Presentation Readiness
+- Improve input validation and API error handling.
+- Refine dashboard appearance and usability.
+- Update README.md.
+- Perform final application testing.
+- Prepare for project demonstration.
